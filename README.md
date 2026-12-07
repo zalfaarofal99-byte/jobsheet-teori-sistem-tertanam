@@ -1,4 +1,4 @@
-# RV32 Game Kit — Game 2D pada Prosesor RISC-V di FPGA Basys 3.
+# RV32 Game Kit — Game 2D pada Prosesor RISC-V di FPGA Basys 3
 
 Kit awal Proyek Akhir **Sistem Tertanam**, Sarjana Terapan Teknik Elektronika FV UNY,
 semester gasal 2026/2027. Dosen pengampu: Faris Yusuf Baktiar, M.Cs.
@@ -163,7 +163,7 @@ Cari komentar `[PENGEMBANGAN]` di kode VHDL:
 | `sdl2-config: command not found` | Windows: gunakan terminal **MSYS2 UCRT64**, bukan MSYS. Linux: `sudo apt install libsdl2-dev`. |
 | Program terlalu besar | Pesan dari linker: kurangi data/array besar. |
 
-9. Pengembangan Lanjutan
+## 9. Pengembangan Lanjutan
 
 RV32 Game Kit dirancang agar dapat dikembangkan lebih lanjut, baik dari sisi software maupun hardware. Pengguna dapat menambahkan berbagai fitur untuk meningkatkan pengalaman bermain game sekaligus memperdalam pemahaman mengenai arsitektur prosesor RISC-V dan implementasi sistem tertanam pada FPGA.
 
@@ -178,7 +178,7 @@ Collision Detection: Mengembangkan algoritma deteksi tabrakan antarobjek dalam p
 Game Level: Menambahkan tingkat kesulitan dan variasi level permainan.
 Hardware Optimization: Mengoptimalkan penggunaan memori, performa prosesor, dan pengolahan grafis.
 
-10. Kontribusi Proyek
+## 10. Kontribusi Proyek
 
 Pengembangan RV32 Game Kit terbuka terhadap kontribusi berupa pengembangan fitur, perbaikan kode, optimasi hardware, pengujian, maupun penyempurnaan dokumentasi.
 
@@ -197,7 +197,7 @@ Untuk berkontribusi, pengguna dapat melakukan fork repositori, membuat perubahan
 
 Tujuan akhir pengembangan: menjadikan RV32 Game Kit sebagai platform pembelajaran yang fleksibel, modular, dan dapat dikembangkan bersama oleh mahasiswa maupun komunitas pengembang RISC-V.
 
-11. Referensi
+## 11. Referensi
 S. Harris & D. Harris, Digital Design and Computer Architecture: RISC-V Edition, 2021 (Bab 6, 7, 9).
 F. Bruno, FPGA Programming for Beginners, 2021 (Bab 9 VGA, Bab 10 keyboard).
 Digilent, Basys 3 Reference Manual.
