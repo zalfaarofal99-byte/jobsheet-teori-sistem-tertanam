@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Fri Dec  4 14:00:42 2026
+| Date         : Mon Dec  7 18:10:15 2026
 | Host         : LAPTOP-CR7OBAFJ running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -file C:/msys64/home/hp/snake-kit2/release/timing_summary.txt
 | Design       : top_basys3
