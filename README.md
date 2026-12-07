@@ -198,6 +198,7 @@ Untuk berkontribusi, pengguna dapat melakukan fork repositori, membuat perubahan
 Tujuan akhir pengembangan: menjadikan RV32 Game Kit sebagai platform pembelajaran yang fleksibel, modular, dan dapat dikembangkan bersama oleh mahasiswa maupun komunitas pengembang RISC-V.
 
 ## 11. Referensi
+
 S. Harris & D. Harris, Digital Design and Computer Architecture: RISC-V Edition, 2021 (Bab 6, 7, 9).
 F. Bruno, FPGA Programming for Beginners, 2021 (Bab 9 VGA, Bab 10 keyboard).
 Digilent, Basys 3 Reference Manual.
