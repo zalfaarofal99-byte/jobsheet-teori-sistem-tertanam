@@ -6,11 +6,12 @@
 #define MAX_LEN 480
 #define STEP_FRAMES 6
 
-#define COL_BG    0x00u
-#define COL_SNAKE 0x1Cu
-#define COL_HEAD  0xFFu
-#define COL_FOOD  0xE0u
-#define COL_TEXT  0xFFu
+#define COL_BG     0x00u
+#define COL_BORDER 0x03u
+#define COL_SNAKE  0x1Cu
+#define COL_HEAD   0xFFu
+#define COL_FOOD   0xE0u
+#define COL_TEXT   0xFFu
 
 typedef enum {
     ST_MENU = 0,
@@ -52,16 +53,16 @@ static int is_on_snake(const game_t *g, int gx, int gy) {
 static void spawn_food(game_t *g) {
     for (int attempt = 0; attempt < 256; attempt++) {
         uint16_t r = rand16();
-        int gx = (int)(r & 31u);
-        int gy = (int)((r >> 8) & 31u);
-        if (gx < GRID_W && gy < GRID_H && !is_on_snake(g, gx, gy)) {
+        int gx = 1 + (int)(r & 31u);
+        int gy = 1 + (int)((r >> 8) & 31u);
+        if (gx < (GRID_W - 1) && gy < (GRID_H - 1) && !is_on_snake(g, gx, gy)) {
             g->food.x = gx;
             g->food.y = gy;
             return;
         }
     }
-    for (int y = 0; y < GRID_H; y++) {
-        for (int x = 0; x < GRID_W; x++) {
+    for (int y = 1; y < (GRID_H - 1); y++) {
+        for (int x = 1; x < (GRID_W - 1); x++) {
             if (!is_on_snake(g, x, y)) {
                 g->food.x = x;
                 g->food.y = y;
@@ -131,6 +132,11 @@ static void draw_cell(int gx, int gy, uint8_t col) {
     fb_rect(gx << 2, gy << 2, CELL_PX, CELL_PX, col);
 }
 
+static void draw_border_box(void) {
+    /* Kotak pembatas di tepi arena (1 sel = 4 px -> x: 4..155, y: 4..115) */
+    fb_frame(CELL_PX, CELL_PX, (GRID_W - 2) << 2, (GRID_H - 2) << 2, COL_BORDER);
+}
+
 static void game_update(game_t *g) {
     if (g->state != ST_PLAY) {
         return;
@@ -145,7 +151,8 @@ static void game_update(game_t *g) {
     int nx = g->body[g->head].x + g->dir_x;
     int ny = g->body[g->head].y + g->dir_y;
 
-    if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H) {
+    /* Menabrak kotak pembatas di baris/kolom tepi */
+    if (nx < 1 || nx >= (GRID_W - 1) || ny < 1 || ny >= (GRID_H - 1)) {
         g->state = ST_GAMEOVER;
         g->need_redraw = 1;
         return;
@@ -202,6 +209,7 @@ static void game_draw(game_t *g) {
     if (g->state == ST_MENU) {
         if (g->need_redraw) {
             fb_clear(COL_BG);
+            draw_border_box();
             fb_text_big(32, 32, "SNAKE", COL_SNAKE, 2);
             fb_text(22, 66, "TEKAN ENTER MULAI", COL_TEXT);
             fb_text(16, 80, "WASD / PANAH GERAK", COL_TEXT);
@@ -213,6 +221,7 @@ static void game_draw(game_t *g) {
     if (g->state == ST_GAMEOVER) {
         if (g->need_redraw) {
             fb_clear(COL_BG);
+            draw_border_box();
             fb_text_big(14, 30, "GAME OVER", COL_FOOD, 2);
             fb_text(34, 62, "SKOR", COL_TEXT);
             fb_number(70, 62, g->score, COL_HEAD);
@@ -224,6 +233,7 @@ static void game_draw(game_t *g) {
 
     if (g->need_redraw) {
         fb_clear(COL_BG);
+        draw_border_box();
         draw_cell(g->food.x, g->food.y, COL_FOOD);
         g->need_redraw = 0;
     }
