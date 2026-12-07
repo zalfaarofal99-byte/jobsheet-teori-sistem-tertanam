@@ -163,8 +163,42 @@ Cari komentar `[PENGEMBANGAN]` di kode VHDL:
 | `sdl2-config: command not found` | Windows: gunakan terminal **MSYS2 UCRT64**, bukan MSYS. Linux: `sudo apt install libsdl2-dev`. |
 | Program terlalu besar | Pesan dari linker: kurangi data/array besar. |
 
-## 9. Referensi
+## 9. Pengembangan Lanjutan
 
-- S. Harris & D. Harris, *Digital Design and Computer Architecture: RISC-V Edition*, 2021 (Bab 6, 7, 9).
-- F. Bruno, *FPGA Programming for Beginners*, 2021 (Bab 9 VGA, Bab 10 keyboard).
-- Digilent, *Basys 3 Reference Manual*.
+RV32 Game Kit dirancang agar dapat dikembangkan lebih lanjut, baik dari sisi software maupun hardware. Pengguna dapat menambahkan berbagai fitur untuk meningkatkan pengalaman bermain game sekaligus memperdalam pemahaman mengenai arsitektur prosesor RISC-V dan implementasi sistem tertanam pada FPGA.
+
+Beberapa ide pengembangan yang dapat dilakukan:
+
+Game Menu: Menambahkan halaman utama, pilihan permainan, petunjuk kontrol, dan menu pengaturan.
+Pause dan Resume: Menambahkan mekanisme untuk menghentikan sementara dan melanjutkan permainan.
+High Score: Menambahkan sistem pencatatan skor tertinggi selama permainan berlangsung.
+Sound Effect: Mengembangkan periferal PWM untuk menghasilkan efek suara pada game.
+Sprite Animation: Mengembangkan animasi karakter dan objek menggunakan framebuffer.
+Collision Detection: Mengembangkan algoritma deteksi tabrakan antarobjek dalam permainan.
+Game Level: Menambahkan tingkat kesulitan dan variasi level permainan.
+Hardware Optimization: Mengoptimalkan penggunaan memori, performa prosesor, dan pengolahan grafis.
+
+## 10. Kontribusi Proyek
+
+Pengembangan RV32 Game Kit terbuka terhadap kontribusi berupa pengembangan fitur, perbaikan kode, optimasi hardware, pengujian, maupun penyempurnaan dokumentasi.
+
+Setiap kontribusi diharapkan dapat memberikan manfaat bagi pengembangan ekosistem pembelajaran RISC-V berbasis FPGA, khususnya dalam bidang sistem tertanam dan pengembangan aplikasi interaktif.
+
+Kontribusi dapat dilakukan melalui:
+
+Penambahan fitur permainan menggunakan bahasa C.
+Pengembangan pustaka grafis dan fungsi HAL.
+Penambahan periferal baru menggunakan VHDL.
+Pengembangan dan pengujian instruksi prosesor RISC-V.
+Perbaikan dokumentasi dan panduan penggunaan.
+Pelaporan bug serta pemberian saran pengembangan.
+
+Untuk berkontribusi, pengguna dapat melakukan fork repositori, membuat perubahan pada branch masing-masing, kemudian mengajukan Pull Request agar perubahan dapat ditinjau dan dipertimbangkan untuk digabungkan ke repositori utama.
+
+Tujuan akhir pengembangan: menjadikan RV32 Game Kit sebagai platform pembelajaran yang fleksibel, modular, dan dapat dikembangkan bersama oleh mahasiswa maupun komunitas pengembang RISC-V.
+
+## 11. Referensi
+
+S. Harris & D. Harris, Digital Design and Computer Architecture: RISC-V Edition, 2021 (Bab 6, 7, 9).
+F. Bruno, FPGA Programming for Beginners, 2021 (Bab 9 VGA, Bab 10 keyboard).
+Digilent, Basys 3 Reference Manual.
